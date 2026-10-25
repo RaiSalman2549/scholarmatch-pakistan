@@ -4,30 +4,65 @@
 
 Browse source-backed scholarship programmes, build a private eligibility shortlist, compare opportunities and manage the catalogue through a separate administrator workspace. Runs locally on XAMPP without paid services, Node.js, Composer or a frontend build step.
 
+**New to the project?** Follow the installation steps below, then read the [student and administrator user guide](docs/user-guide.md). This repository contains downloadable PHP source; the running application needs PHP, Apache and MySQL/MariaDB.
+
+## Documentation guide
+
+| What you need | Guide |
+| --- | --- |
+| Install, configure, start/stop, create an admin and troubleshoot | [SETUP.md](SETUP.md) |
+| Browse, match, save, compare, use the chatbot and manage records | [User guide](docs/user-guide.md) |
+| Database tables, relationships and imports | [DATABASE.md](DATABASE.md) |
+| Optional Groq/Gemini API setup and privacy | [AI_SETUP.md](AI_SETUP.md) |
+| Run unit and isolated integration tests | [TESTING.md](TESTING.md) |
+| Recorded results and browser screenshots | [Verification report](docs/verification.md) |
+| Complete academic proposal prompt, features and benefits | [Proposal master prompt](docs/proposal-master-prompt.md) |
+| Catalogue source references | [Source research](database/source-research.md) |
+| Included vendor asset notices | [THIRD_PARTY.md](THIRD_PARTY.md) |
+
 ## Start here
 
-Clone the repository, or download and extract its ZIP:
+1. Install XAMPP with **PHP 8.1 or newer** and MySQL/MariaDB. The default Windows location used by these commands is `C:\xampp`.
+2. Clone the repository using Git:
 
 ```powershell
 git clone https://github.com/RaiSalman2549/scholarmatch-pakistan.git
 cd scholarmatch-pakistan
 ```
 
-Start **MySQL** in the XAMPP Control Panel, open PowerShell in this directory, then run:
+   Alternatively, use GitHub's **Code → Download ZIP**, extract it, and open PowerShell in the extracted project directory containing `start-local.ps1`. Rename `scholarmatch-pakistan-main` to `scholarmatch-pakistan` if following the standard `htdocs` instructions.
+
+3. Start **MySQL** in the XAMPP Control Panel. From the project directory, run:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\start-local.ps1
 ```
 
-Open **http://localhost:8088**. This starts a separate, loopback-only XAMPP Apache instance, installs an empty database when needed and preserves existing records. It does not modify other XAMPP websites. See [SETUP.md](SETUP.md) for the standard `htdocs` installation and troubleshooting.
+4. Open **http://localhost:8088**. The launcher creates `.env` if absent and installs the schema and seed into an empty database: **17 tables, 13 providers and 20 programme references**. Existing records are preserved. Do not separately re-import the seed after using the launcher.
 
-Create your administrator locally:
+The launcher starts a separate, loopback-only XAMPP Apache instance and does not modify other XAMPP websites. If your database uses a password or different port, copy `.env.example` to `.env`, update `DB_*` and set `APP_URL=http://localhost:8088` before starting. See [SETUP.md](SETUP.md) for a custom XAMPP location, alternate port, standard `htdocs` installation and troubleshooting.
+
+5. Create your administrator locally. To choose a password without displaying it:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-admin.ps1
+```
+
+Alternatively, generate a random password:
 
 ```powershell
 & C:\xampp\php\php.exe bin\admin.php create your-email@example.com
 ```
 
-The command prints a cryptographically generated password once. Sign in at `index.php?page=login`, then change it in **Admin → Settings**. There is no shared default password. You can instead choose a password privately with [setup-admin.ps1](setup-admin.ps1).
+The alternative command prints a cryptographically generated password once. Sign in at **http://localhost:8088/index.php?page=login**, then manage records from the dashboard. There is no shared default email/password, and the local XAMPP database account is not an administrator login.
+
+To stop only this project's Apache instance:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\start-local.ps1 -Stop
+```
+
+For your next session, start MySQL and run `start-local.ps1` again. Detailed operating instructions and common errors are in [SETUP.md](SETUP.md).
 
 ## Implemented features
 

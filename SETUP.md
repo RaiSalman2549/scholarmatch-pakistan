@@ -6,6 +6,8 @@ Install XAMPP with Apache 2.4, PHP 8.1+ and MySQL/MariaDB. The checked environme
 
 ## Option A: run from the current workspace
 
+First obtain the complete source using `git clone https://github.com/RaiSalman2549/scholarmatch-pakistan.git`, or **Code → Download ZIP** on GitHub. Extract downloaded files before running scripts. With the ZIP option, the folder is normally named `scholarmatch-pakistan-main`; open that folder or rename it to `scholarmatch-pakistan`. Keep all project subdirectories together.
+
 1. Start **MySQL** using XAMPP Control Panel. Leave existing websites as they are.
 2. Open PowerShell in `scholarmatch-pakistan`.
 3. Run:
@@ -106,6 +108,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-admin.ps1 -Reset
 Or `php bin/admin.php reset your-email@example.com` to print a new random password. CLI access is privileged; do not provide these scripts over the web. Other sessions expire after 30 minutes of inactivity; for immediate revocation after an account compromise, invalidate its sessions or deactivate the account as part of incident handling.
 
 ## Daily administration
+
+See the [user guide](docs/user-guide.md) for complete student and administrator workflows after installation.
 
 Add or select a provider, then create a scholarship. Add document labels in Settings before selecting them on a record. A verified current cycle needs opening, closing and last-verification dates; the verification date cannot be in the future. Confirm full official criteria first. Archive to hide a programme, restore to republish it, and archive before permanent deletion. Both archival and deletion request confirmation.
 
