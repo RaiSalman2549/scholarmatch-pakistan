@@ -1,0 +1,7 @@
+Options -Indexes
+<FilesMatch "(^\.|\.(sql|md|log|json|ps1|bat|cmd|zip)$)">
+  Require all denied
+</FilesMatch>
+RewriteEngine On
+RewriteRule ^(config|includes|controllers|models|services|database|tests|storage|admin|bin|docs|\.runtime|\.git)(/|$) - [F,L]
+RewriteRule ^$ public/ [R=302,L]

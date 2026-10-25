@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /*page=admin
+Disallow: /*page=login
+Disallow: /*page=results
+Disallow: /*page=saved
+Disallow: /*page=compare
+Disallow: /api.php
+# The dynamic sitemap is sitemap.php, relative to the public application URL.
