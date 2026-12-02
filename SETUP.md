@@ -68,8 +68,8 @@ The empty `root` password is only the usual local XAMPP database default, not an
 Use either the installer or this procedure; do not import seed data twice.
 
 1. In phpMyAdmin, import `database/schema.sql`. It creates/selects `scholarmatch_pakistan` and creates 17 tables.
-2. Import `database/seed.sql`. It inserts lookup values, 13 providers and 20 programme records in a transaction.
-3. Confirm the `scholarships` table contains 20 records.
+2. Import `database/seed.sql`. It inserts lookup values, 6 providers and 6 programme records in a transaction.
+3. Confirm the `scholarships` table contains 6 records.
 4. Set matching database settings in `.env`.
 
 For the MySQL command-line client, open it and run:

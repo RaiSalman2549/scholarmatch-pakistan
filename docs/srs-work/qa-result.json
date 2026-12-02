@@ -1,0 +1,18 @@
+{
+  "pages": 34,
+  "functional_requirements": 30,
+  "nonfunctional_requirements": 12,
+  "figures": 12,
+  "usecases": 7,
+  "acceptance_tests": 15,
+  "template_sha256": "fa64f20549dfbf07f6b9cd2a6468b0335bd67f2984159f6c4d763670fcf591e0",
+  "final_bytes": 1084905,
+  "toc_checked": true,
+  "source_preserve_parts_checked": [
+    "word/theme/theme1.xml",
+    "word/media/image1.jpeg",
+    "word/numbering.xml",
+    "word/fontTable.xml"
+  ],
+  "notes": "Footer replaced to avoid two-digit page-number clipping. Blank template pages removed. Diagram and table page images reviewed."
+}

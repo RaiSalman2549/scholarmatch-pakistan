@@ -1,0 +1,194 @@
+P0 [Body Text]  [('', None, 10.0, None)]
+P1 [Body Text]  []
+P2 [Heading 1]                 UNIVERSITY OF EDUCATION [('                ', None, None, None), ('UNIVERSITY OF EDUCATION', None, None, None)]
+P3 [Body Text]  []
+P4 [Body Text]  []
+P5 [Heading 1] Software Requirement Specifications  [('', None, None, None), ('Software Requirement Specifications', None, None, None), (' ', None, None, None)]
+P6 [Heading 1]  []
+P7 [Body Text] Project/Research Title: [('Project/Research Title:', None, 14.0, True)]
+P8 [Body Text]  []
+P9 [Body Text] Online Examination System [('Online Examination System', None, 14.0, None)]
+P10 [Body Text]  []
+P11 [Body Text] Submitted By: [('Submitted By:', None, 14.0, True)]
+P12 [Body Text]  []
+P13 [Body Text]  []
+P14 [Body Text] Submitted To: [('Submitted To:', None, 14.0, True)]
+P15 [Body Text]  []
+P16 [Body Text]  []
+P17 [Body Text] Dr. Ghulam Irtaza [('Dr. Ghulam ', None, 14.0, None), ('Irtaza', None, 14.0, None)]
+P18 [Body Text]  []
+P19 [Body Text]  []
+P20 [Body Text] Project ID [('Project ID', None, 14.0, True)]
+P21 [Body Text]  []
+P22 [Body Text] 					 [('\t', None, 10.0, True), ('\t', None, 10.0, True), ('\t', None, 10.0, True), ('\t', None, 10.0, True), ('\t', None, 10.0, True)]
+P23 [Body Text] CS-UEM-BS-F22M9 [('CS-UEM-BS-F22M9', None, None, None)]
+P24 [Body Text]  []
+P25 [Heading 3] . [('.', None, None, None)]
+P26 [Normal] Department of Information Sciences [('Department of Information Sciences', None, 16.0, True)]
+P27 [Normal] University of Education, Lahore [('University of Education, Lahore', None, 16.0, None)]
+P28 [Normal] Multan Campus [('Multan Campus', None, 16.0, None)]
+P29 [Heading 1]  []
+P30 [Heading 1]  []
+P31 [Body Text]  []
+P32 [Body Text]  []
+P33 [Body Text]  []
+P34 [Body Text]  []
+P35 [Body Text]  []
+P36 [Body Text]  []
+P37 [Body Text]  []
+P38 [Body Text]  []
+P39 [Body Text]  []
+P40 [Body Text]  []
+P41 [Body Text]  []
+P42 [Heading 6] . [('.', None, None, None)]
+P43 [Normal]  []
+P44 [Body Text]  []
+P45 [Body Text]  []
+P46 [Body Text]  []
+P47 [Body Text]  []
+P48 [Body Text]  []
+P49 [Body Text]  []
+P50 [Body Text]  []
+P51 [Body Text]  []
+P52 [Body Text]  []
+P53 [Body Text]  []
+P54 [Body Text]  []
+P55 [Body Text]  []
+P56 [Body Text]  []
+P57 [Body Text]  []
+P58 [Body Text]  []
+P59 [Body Text]  []
+P60 [Body Text]  []
+P61 [Body Text]  []
+P62 [Body Text]  []
+P63 [Body Text]  []
+P64 [Body Text]  []
+P65 [Normal] Online Examination System (Specimen case study) [('Online Examination System', 'Arial', 16.0, True), (' (Specimen case study)', 'Arial', 16.0, True)]
+P66 [Normal]  []
+P67 [Body Text]  []
+P68 [Normal] Software Requirements Specifications [('', None, None, None), ('Software Requirements Specifications', 'Arial', 14.0, True)]
+P69 [Normal] Functional Requirements [('Functional Requirements', 'Arial', 14.0, True)]
+P70 [Body Text]  []
+P71 [Normal]  []
+P72 [Body Text]  []
+P73 [Body Text]  []
+P74 [Normal]  []
+P75 [Body Text]  []
+P76 [Body Text]  []
+P77 [Normal]  []
+P78 [Body Text]  []
+P79 [Body Text]  []
+P80 [Body Text]  []
+P81 [Normal] Non-Functional Requirements [('Non-Functional Requirements', 'Arial', 14.0, True)]
+P82 [Body Text]  []
+P83 [Normal]  []
+P84 [Body Text]  []
+P85 [Body Text]  []
+P86 [Normal]  []
+TABLE 0 rows=3 cols=2 widths=[2.3604166666666666, 3.15]
+bsf22004567 | Muhammad Usman
+bsf25004567 | Muhammad Ali
+ | 
+TABLE 1 rows=4 cols=3 widths=[0.5798611111111112, 2.0, 3.5805555555555557]
+No | Requirement | Description
+FR1 | Create Semester | The Academic Manager can create a new semester for offering. The semester is automatically offered to students when the Semester Registration Start Date is reached. The following information will be needed:
+Year
+Type (Spring, Summer, Fall)
+Semester Start Date
+Semester End Date
+Semester Registration Start Date
+Semester Registration End Date
+Course Registration Start Date
+Add Course Last Date
+Drop Course Last Date
+Withdraw Course Last Date
+Classes Start Date
+Classes End Date
+FR2 | Offer Course | The Academic Manager can offer a previously created course in the semester. The information provided will be:
+Course (Title + Code)
+CGPA Requirement
+Registration Type (Primary Sections/Open)
+
+Depends on FR1.
+FR3 | Create Section | Sections have to be created when a course is offered to students. The Academic Course Coordinator enters the following information must be provided:
+Instructor
+Registration Last Date
+Add Last Date
+Drop Last Date
+TABLE 2 rows=3 cols=3 widths=[0.5798611111111112, 2.0, 3.5805555555555557]
+ |  | Withdraw Last Date
+Class Timings
+Registration Type (Batch-wise/Open)
+Seats	Distribution	(if	Batch-wise registration)
+
+Depends on FR1 and FR2.
+FR4 | Semester	Registration Request | The student can register in the current semester. This includes a transaction equal to the Registration Fees in his account.
+
+A student can register in one semester at a time.
+FR5 | Add Student to Course | When a student’s requests to add a course, the system will check the number courses that the student is already registered in and student’s GPA against the requirement of the course. For BS and MS, maximum limit of courses in a semester is 5. The system will then check for clashes between the registered courses and the new course.
+
+If a student wants to take 6 courses, the advisor will have to approve this. A student with CGPA below 2 also needs approval from the advisor. The advisor ‘s approval should be received within 2 days of the registration, if registration does not close within those days.
+
+Both BS and MS students must have successfully cleared all pre-requisites of the courses that he/she is taking. The student must have cleared all previous dues to register for the new semester. The system will check the number of seats available.
+
+BS students can take MS courses and vice versa, if they are offered to them. However, BS students require the course instructor’s approval for taking a MS course. MS students require the approval of their advisor/coordinator for taking any course.
+
+If all checks are validated the students is registered in the course.
+TABLE 3 rows=4 cols=3 widths=[0.5798611111111112, 2.0, 3.5805555555555557]
+ |  | 
+If the advisor’s approval is required, then the student has 2 days for getting the approval (if the last date of registration is not in those 2 days) and a further 2 days (if the last date of registration is not in those 2 days) to submit his fees and get his name finally registered, else his name will be automatically removed.
+
+If seats are filled he/she is added to the waiting queue. The student can be added in 3 courses for the waiting list at a time.
+FR6 | Drop Course | The student can request to drop from any course he is registered in until the add/drop date. If there are students in the waiting list for the course, the next student is notified automatically. The students of the batch to who this course was offered are given priority.
+
+The new student has 2 days to confirm this registration by paying his dues, else his name is dropped from the waiting list, the list is updated and the next person is notified.
+
+Students with CGPA below 2 cannot drop a course without approval from the advisor.
+
+Depends on FR7.
+FR7 | Withdraw Course | The student can request to withdraw from any course he is registered in until the withdraw date. The status is changed to ‘W’ (withdraw) to appear on the transcript. Students with CGPA below 2 cannot withdraw from a course without approval from the advisor.
+MS students cannot withdraw from a course. Depends on FR7.
+FR8 | View reports | The various types of reports that the users (depending on their access level and role) can view are:
+Course-wise Registration (specifying sections)
+TABLE 4 rows=3 cols=3 widths=[0.5798611111111112, 2.0, 3.5805555555555557]
+ |  | Student-wise	Registration	(specifying sections)
+Waiting  List  of  that  Course	(specifying sections)
+Date-wise Add/Drop status of each student
+– This report will be delivered after the rest of the system, by 15th January 2002.
+FR9 | Semester Freeze | A student can freeze his next or previous semester by paying the required amount to Accounts. The fee has to be paid for each semester (maximum 2) that is to be frozen. The current semester cannot be frozen if a student is taking courses.
+FR10 | Clear Accounts Status | The Accounts Officer can clear the status of a student when he pays his dues.
+When the student pays his dues or submits the financial aid/installments application, the Accounts Officer clears his financial status so that the student’s seat can be confirmed.
+When the student pays his semester freeze dues the Accounts Officer does the same.
+TABLE 5 rows=2 cols=3 widths=[0.5951388888888889, 1.2819444444444446, 4.284027777777778]
+No | Requirement | Description
+NFR1 | Security | All access to the system will be logged.
+Only an administrator shall be able to create users.
+Only authorized and authenticated users shall be able to access the system i.e. a user with valid username and password and the right post/domain.
+System operators shall not have access to the data that they do not need
+Database shall be accessed indirectly using predefined queries so that there is no direct SQL injection attack i.e. the user information that may affect the queries generated for the system or corrupt database
+Illegal operations may lead to termination of program. Error handling and exceptions will stop any illegal operations.
+TABLE 6 rows=5 cols=3 widths=[0.5951388888888889, 1.2819444444444446, 4.284027777777778]
+NFR2 | User Interface | Internet explorer 6.0+ will work as the client application on Windows.
+NFR3 | Platform Independence | The system will be independent of a single platform and commercial software.
+NFR4 | Extensibility | The system will be extensible and modular to integrate with other automated systems as they are developed
+NFR5 | Performance | The system will be able to handle multiple requests over the Intranet of 50 users at the maximum.
+When the applicant submits his information, the maximum delay before getting a response shall not exceed 3 minutes
+The availability of the application form shall be 24 hours a day during the dates it is uploaded on the site.
+The response time experienced by the administrator while editing or uploading the application form shall not be more than 30 seconds.
+Accuracy of up to 4 decimal places shall be provided while generating reports
+The software shall produce reports on the data saved in the database. Therefore, the software has the capacity to generate reports of any size that is within the database limits.
+After a training of 1 hour of an experienced computer user, the average number of mistakes made by any system operator shall not exceed 1 per day
+NFR6 | User Documentation | Online help shall be made available for:
+The applicants to help them in following the application procedure.
+The candidates giving the test to guide them through the instructions at the start of the test.
+Reference manual shall be provided for all system operators defining user interfaces and functionalities provided by each interface to assist them in making use of the functionalities provided.
+Installation manual shall be provided to the system users.
+Recovery manual shall also be provided to assist them in case of system failures.
+SECTION [8.5, 11.0, 1.0416666666666667, 1.0277777777777777, 1.0972222222222223, 1.0972222222222223, 0.5, 0.8895833333333333]
+SECTION [8.5, 11.0, 0.3888888888888889, 0.19444444444444445, 0.4305555555555556, 0.3194444444444444, 0.19930555555555557, None]
+SECTION [8.5, 11.0, 0.3888888888888889, 0.19444444444444445, 0.4305555555555556, 0.3194444444444444, 0.19930555555555557, None]
+SECTION [8.5, 11.0, 0.3888888888888889, 0.19444444444444445, 0.4305555555555556, 0.3194444444444444, 0.19930555555555557, None]
+SECTION [8.5, 11.0, 0.3888888888888889, 0.19444444444444445, 0.4305555555555556, 0.3194444444444444, 0.19930555555555557, None]
+SECTION [8.5, 11.0, 0.3888888888888889, 0.19444444444444445, 0.4305555555555556, 0.3194444444444444, 0.19930555555555557, None]
+SECTION [8.5, 11.0, 0.3888888888888889, 0.19444444444444445, 0.4305555555555556, 0.3194444444444444, 0.19930555555555557, None]
+SECTION [8.5, 11.0, 1.0, 1.0, 1.0, 1.0, 0.49166666666666664, 0.49166666666666664]

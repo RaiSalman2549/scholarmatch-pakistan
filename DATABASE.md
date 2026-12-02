@@ -56,6 +56,8 @@ Minimum marks are 0–100. CGPA is non-negative and cannot exceed its recorded s
 
 Import `schema.sql` first, `seed.sql` once afterwards, or use `bin/install.php`. Neither file is a schema migration for an already deployed database. `database/build-seed.php` regenerates the SQL file only; it does not touch an installed database. Preserve source notes when changing seed content. Test fixtures live outside this seed.
 
+The catalogue contains six programmes: Honhaar, Pakistan Bait-ul-Mal Education Assistance, HEC Gilgit-Baltistan, BEEF within Balochistan, NUST Need Based Financial Aid and LUMS NOP. Original record IDs are retained. For an existing installation, run `php bin/restrict-catalogue.php` explicitly to remove all other scholarships. This command saves the affected tables to `storage/catalogue-backup-*.json` before applying the change in a transaction; administrator accounts, inquiries and settings are preserved. MySQL must be running. Do not re-import the seed over an existing installation.
+
 Scholarship writes and relation replacements run in one transaction. Request-rate counters use a transaction and `SELECT ... FOR UPDATE`. A matching request performs reads and holds its profile in memory. Student accounts, CNICs, phone numbers and permanent matcher profiles have no database table.
 
 Back up before structural changes. The dedicated `scholarmatch_pakistan_test` database is for integration testing; scripts refuse mutation tests against a database name without the `_test` suffix.

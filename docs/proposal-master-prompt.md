@@ -160,7 +160,7 @@ Database name: scholarmatch_pakistan. Exactly 17 tables:
 Explain primary/foreign keys, many-to-many junctions, unique constraints, indexes, timestamps, appropriate nullability, referential actions and transactions. Distinguish active/archive record status from computed application-window status. Source-review dates are separate from verified application-cycle dates. No permanent student-profile or student-account table exists.
 
 11. CATALOGUE CONTENT AND VERIFICATION POLICY
-The supplied seed contains 20 real programme references across 13 providers with official URLs and source-review notes. Examples include HEC Need Based and regional programmes, the Benazir undergraduate programme reference, Pakistan Bait-ul-Mal, Ihsan Trust, Scotland Pakistan support through the British Council, LUMS aid/NOP/merit programmes, NUST, IBA Karachi, GIKI alumni assistance, Habib HU TOPS/YOHSIN, AKU, Namal, Honhaar and BEEF.
+The supplied seed contains 6 real programme references across 6 providers with official URLs and source-review notes. Examples include HEC Need Based and regional programmes, the Benazir undergraduate programme reference, Pakistan Bait-ul-Mal, Ihsan Trust, Scotland Pakistan support through the British Council, LUMS aid/NOP/merit programmes, NUST, IBA Karachi, GIKI alumni assistance, Habib HU TOPS/YOHSIN, AKU, Namal, Honhaar and BEEF.
 
 These are programme references, not 20 verified currently open opportunities. Initial cycles are marked Verification Required, with unknown opening/closing dates and no invented numerical thresholds. Open-only views can legitimately be empty until a current call is verified. Administrative verification needs the appropriate dates and official confirmation.
 

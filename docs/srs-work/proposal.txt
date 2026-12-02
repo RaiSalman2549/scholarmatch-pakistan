@@ -1,0 +1,370 @@
+
+UNIVERSITY OF EDUCATION
+Final Project Proposal
+Project/Research Title
+ScholarMatch Pakistan
+An AI-Assisted Scholarship Finder and
+Eligibility Matching System
+Submitted By
+Mtf25001615	Ujala Waseem (Group Leader)
+Mtf25001610	Amna Nawaz
+Mtf25001628	Bushra Meraj
+Submitted To
+Dr. Shahbaz Hassan Wasti
+Project ID
+CS-UEM-BSP-F25M7
+Department of Information Sciences
+University of Education, Lahore
+Multan Campus
+TABLE OF CONTENTS
+1.1  Introduction	3
+1.2  Project Title	3
+1.3  Project Overview Statement	3
+       Project Overview Statement Template	4
+1.4  Project Goals & Objectives	5
+1.5  High-level System Components	6
+       Public Website and Catalogue	6
+       Profile Collection and Eligibility Matching	7
+       Scoring and Result Explanation	8
+       Saved Lists Comparison Calendar and Contact	9
+       ScholarMatch Advisor	10
+       Administration and Source Verification	11
+1.6  List of Optional Functional Units	12
+1.7  Exclusions	13
+1.8  Application Architecture	14
+       Database Structure	15
+       Entity Relationships and Data Protection	16
+1.9  Gantt Chart	17
+1.10  Hardware and Software Specification	18
+1.11  Tools and Technologies Used with Reasoning	19
+       Validation and References	20
+1.1  Introduction
+Students in Pakistan often search several provider and university websites to identify suitable scholarships. Requirements differ by education level, subject, domicile, income and institution. Information from an earlier application cycle may still appear online, making it difficult to distinguish an existing programme from a currently open opportunity.
+We propose ScholarMatch Pakistan to organize scholarship and educational financial-aid information in one web application. Students will be able to review programme details, check their profile against recorded requirements and prepare a shortlist. Official providers will remain responsible for accepting applications, verifying documents and making award decisions.
+1.2  Project Title
+ScholarMatch Pakistan
+An AI-Assisted Scholarship Finder and Eligibility Matching System
+1.3  Project Overview Statement
+ScholarMatch Pakistan will combine a searchable catalogue, a four-step eligibility matcher, saved lists, comparison, a deadline calendar and an English/Roman Urdu advisor. Public visitors will use these services without registration. Authenticated administrators will maintain programme information, source verification, settings and contact inquiries.
+The matcher will use explicit PHP rules. A failed mandatory requirement will exclude a programme, while missing information or an unverified application cycle will produce a potentially eligible result. Six configurable weights will measure criteria alignment; the resulting score will not represent the probability of receiving an award.
+The website will use HTML, CSS, JavaScript, Core PHP and MySQL. Built-in advisor guidance will work without an external AI key. An optional external language model may extend explanations, but it will not determine eligibility, modify records or submit applications. Student profiles and chat history will remain transient, with only saved and comparison IDs retained in the browser.
+The outcome will be a documented web application with a clear scope, explainable results and tests covering its public and administrator workflows. The proposed delivery includes the source code, database scripts, installation instructions and a demonstration of the principal features.
+Project Overview Statement Template
+1.4  Project Goals & Objectives
+Project Goals
+The main goal is to make scholarship research easier to organize and understand. The application will bring programme information, eligibility guidance and shortlisting into one place while preserving the distinction between guidance and the provider’s final decision.
+A second goal is to demonstrate a maintainable final-year software project. The team will connect a relational database, a rule-based matching service, a responsive interface and controlled administration, then evaluate the resulting workflows through documented tests.
+Project Objectives
+
+Expected Benefits
+Students will be able to narrow a catalogue using their circumstances, inspect the reasons behind each suggestion and consult the official source before applying. Saved lists and comparison will support a more organized review of requirements, benefits and dates.
+Administrators will have a single workspace for maintaining records and recording verification. The project team and supervisor will have explicit objectives against which to review the final demonstration. Any improvement in time saved or student satisfaction will need a user study before it can be claimed as a measured result.
+1.5  High-level System Components
+1.5.1  Public Website and Scholarship Catalogue
+The public website will provide the home page, scholarship catalogue, programme details, matcher, saved list, comparison, calendar, information pages and contact form. Students will not need an account. Navigation will remain consistent across desktop, tablet and phone layouts, with clear loading, empty, error and unavailable-record states.
+
+Information Shown to Students
+A programme page will describe its provider, funding category, education levels, eligible fields, domicile restrictions, academic threshold and CGPA scale. Where relevant, it will also show income limits, gender, institution requirements, degree, study year and special eligibility conditions. Required documents, application instructions, verification state and official links will appear alongside these criteria.
+Funding categories will distinguish grants from loans and other forms of assistance. An unknown deadline will remain unknown. A programme’s presence in the catalogue will not be treated as evidence of an open application call, and archived records will be hidden from public discovery.
+Catalogue Maintenance
+The initial dataset contains references to 7 programmes. For the first student-facing shortlist, the proposal highlights seven representative programmes from national, provincial, regional and university providers (Appendix A). These are starting records for review, not a claim that any listed scholarship is currently open. Administrators will check official sources and confirm each intake before assigning verified status. Source-review dates and application dates will remain separate.
+Fetch-based interactions will update filters and results without unnecessary full-page reloads. Browser history and reset controls will keep catalogue navigation understandable. Local vendor assets will support the core interface without a compulsory CDN connection.
+1.5  High-level System Components
+1.5.2  Profile Collection and Eligibility Matching
+The matcher will collect only the information needed for programme screening. The four-step flow will let students review and edit their answers before submitting the current profile to the PHP matching service.
+
+Mandatory Eligibility Checks
+For every public active programme, the service will check the application window and applicable education, field, domicile, academic, income, gender, institution, degree, study-year and special-category requirements. A failed mandatory condition will produce Not Eligible, with a reason, and remove the programme from recommendations.
+Where no condition fails but required information or cycle verification is missing, the result will be Potentially Eligible. Eligible will mean that the submitted profile satisfies the recorded mandatory rules and necessary verification is available. It will not guarantee admission, funding or the truth of the submitted information.
+Input Rules and Privacy
+Official domicile and current residence will be separate inputs. Study year will be entered directly. Percentage and CGPA will be treated according to recorded programme rules; an incompatible CGPA scale will not be silently converted. Blank sensitive answers will remain unknown where they affect eligibility.
+The matcher will not request a name, CNIC or telephone number. Profiles will not be written to the database, PHP session, localStorage or sessionStorage. Reloading or leaving the page will clear the profile and results. Funding preference contributes to scoring; location and benefit notes do not add points.
+1.5  High-level System Components
+1.5.3  Scoring and Result Explanation
+Mandatory eligibility and alignment scoring will be evaluated separately. The default score assigns points across six categories, with configurable non-negative weights that must total 100. A category earns its weight when its recorded condition is satisfied or explicitly unrestricted; missing information will not be presented as an unrestricted rule.
+
+Alignment score = sum of the points earned in the six categories. The displayed percentage describes alignment with recorded criteria, not the probability of receiving a scholarship.
+Result Ordering and Explanations
+Results will place Eligible programmes before Potentially Eligible ones, followed by descending score, earlier recorded deadline and programme name. The first five will be highlighted, with further suitable records available below them. Unknown dates will remain visible as unknown rather than being replaced with invented deadlines.
+Each result will show matched, missing and failed checks, category points, required documents, dates, programme details and official links. Students will be able to save a result or edit their profile and run the matcher again. Excluded programmes will have accessible explanations.
+Worked Example
+Consider a fictional BS Computer Science student whose six scored categories match two verified-open programmes. Both score 100. Programme A requires enrolment at the student’s institution, while Programme B requires a different institution. A may be Eligible, but B is Not Eligible and excluded because the mandatory institution rule fails.
+If A’s current cycle is unverified, it becomes Potentially Eligible when the open-only option is off. With open-only enabled, it is excluded. This example makes the essential rule clear: a high score cannot override a failed eligibility condition or missing cycle verification.
+1.5  High-level System Components
+1.5.4  Saved Lists Comparison and Calendar
+Students will be able to save up to 100 programme IDs and remove individual items or clear the list after confirmation. Saved selections will be shared across catalogue cards and detail pages in the same browser. Only numeric IDs will be retained in localStorage; no matcher profile will be stored with them.
+Comparison will show up to three programmes side by side, including provider, funding category, education, criteria, benefits, documents, dates and verification. The interface will explain the limit and handle a removed or unavailable record without silently replacing it.
+The calendar will show recorded application deadlines using Pakistan time. A closing date will include its closing day. Unknown dates will not be placed on invented calendar days. Calendar viewing will help organize research; automatic reminders will be outside the initial scope.
+1.5.5  Information Pages and Contact
+About, guidance, privacy and disclaimer pages will explain the project’s purpose, eligibility labels, data handling and official-source responsibility. They will help students understand that the site provides discovery and screening support, while applications and award decisions remain with the relevant provider.
+The contact form will collect a name, email address, subject and message. Server validation, a CSRF token, a honeypot and rate limits will control submissions. Accepted inquiries will be stored in MySQL for administrator review, including read/unread status. Automatic email replies will not be part of this workflow.
+
+Data Boundary
+Contact information is intentionally retained for inquiry handling. This is separate from the transient matcher and advisor flows. Saved lists remain device/browser specific and will not synchronize between devices or become student accounts.
+1.5  High-level System Components
+1.5.6  ScholarMatch Advisor
+The advisor will answer common scholarship questions in English and Roman Urdu. Built-in rules will use programme information and conversation context to explain requirements, documents, dates and next steps. Follow-up questions will retain the selected programme and language within the current conversation.
+The interface will include suggested questions, an expandable panel, stop, retry, copy and clear controls, along with visible loading and error states. Keyboard access and focus handling will support users who do not interact with a mouse. Displayed replies will be rendered as text.
+Optional External Guidance
+An administrator may enable Groq or Gemini guidance when valid server-side credentials, a configured model and network access are available. The server will send bounded public programme context and a limited conversation history over HTTPS. No matcher profile or contact inquiry will be included. A provider failure will return the user to built-in guidance.
+The external service will not change eligibility rules, write to the database or submit an application. Source links and clear uncertainty will remain necessary because generated explanations can be incomplete or inaccurate. A successful live external-provider demonstration will be an additional check, separate from core project acceptance.
+
+Privacy and Recovery
+Common CNIC, phone and email patterns will be rejected in questions and history, but pattern detection cannot identify every personal detail. Users will be asked to avoid sharing sensitive information. Clearing or reloading the page will remove the local conversation, and errors will provide a clear recovery action.
+1.5  High-level System Components
+1.5.7  Administration and Source Verification
+Administrator accounts will be created or recovered through command-line setup tools. There will be no public administrator registration or shared default password. Password hashing, login throttling, session renewal, expiry, logout and active-role checks will protect access. A password change will require the current password.
+The dashboard will summarize catalogue and inquiry activity through nine statistics and four charts. Figures will cover total, open, upcoming, closed, featured, verified, verification-needed and seven-day-deadline records, plus inquiries. Chart data will also be available in readable text or tables.
+
+Source Review Workflow
+The administrator will record the provider’s official page, review eligibility information and confirm the current application cycle when evidence is available. Open, Upcoming, Closed and Dates unconfirmed will describe the application window. Active/archive state will separately control whether a record is publicly visible.
+The initial catalogue will prioritize seven examples: HEC Need Based Scholarships, the Chief Minister Honhaar Scholarship Programme, Pakistan Bait-ul-Mal Education Assistance, HEC undergraduate scholarships for Gilgit-Baltistan, BEEF annual scholarships, NUST need-based financial aid and the LUMS National Outreach Programme. The administrator will check each entry against its official source and confirm the current intake before displaying dates or verified status. The catalogue will distinguish grants from repayable loans and show institution-specific restrictions. These examples do not mean that applications are currently open.
+Safe Record Changes
+Scholarship details and their relation records will be saved in one transaction. Invalid changes will roll back together. Logo uploads will accept PNG, JPEG or WebP within 2 MB and 4,000 by 4,000 pixels, use randomized filenames and reject script uploads. Activity logs will support review of important administrative actions.
+1.6  List of Optional Functional Units
+Optional Functions and Conditions
+
+Quality Requirements
+Core usability, privacy and security controls are required for satisfactory delivery. Optional enhancements will not be used as a reason to omit validation, authorization or clear error handling. Public pages will adapt to desktop, tablet and phone widths, use readable labels and support keyboard navigation and visible focus.
+Reliability will require predictable empty states, recovery from advisor failure and atomic catalogue updates. Maintainability will require reusable PHP components, consistent settings and setup documentation. Performance review will check common catalogue and matching flows on the demonstration dataset; the team will measure response times before making a numerical speed claim.
+Assumptions and Issues
+The project assumes access to a local development computer, a browser and the PHP/MySQL environment. Official source pages must remain available for manual review. Students are responsible for the accuracy of entered profile data, and eligibility guidance depends on the completeness of recorded programme rules.
+Unconfirmed application windows, complex provider conditions, optional service quotas and hosting decisions will be kept on an issue list. The team will review these at each milestone with the supervisor. Any change affecting the project scope, matching rules or delivery schedule will be documented before implementation.
+1.7  Exclusions
+The initial project will focus on discovery, explainable matching and administration. The following functions are outside the proposed delivery so that the team can complete and evaluate the core workflows within the available academic schedule.
+
+Main Risks and Responses
+Outdated sources can mislead students about open opportunities. The response is to keep source review separate from cycle verification, display unknown dates and link to the official provider. Missing rules can produce incomplete screening, so the matcher will show uncertainty and the remaining checks.
+A high score may be mistaken for an award guarantee. Results will therefore explain mandatory gates before presenting alignment points. Optional AI may produce inaccurate advice or fail because of quotas or connectivity; bounded context and built-in fallback will limit its role.
+Browser storage may be cleared, and saved IDs may refer to records that have been removed. The interface will explain local persistence and unavailable items. Security controls reduce exposure but do not replace a formal audit, which is outside the currently established project evidence.
+Future Extension
+After the core project is accepted, possible extensions include consent-based accounts, opt-in reminders, more verified providers, a fully translated Urdu interface and a human review queue. Larger-scale hosting, backups, monitoring and official API updates will require a separate implementation and evaluation plan.
+1.8  Application Architecture
+The application has three logical layers: browser presentation, PHP application logic and relational data storage. These can run on one local host, so logical layering does not imply three separate servers. It is an organized PHP application with reusable components, not a full MVC framework or a microservices deployment.
+
+Figure 1  Application layers and the optional external guidance path
+
+1.8  Application Architecture
+1.8.1  Database Structure
+The relational database will contain 17 tables. Programme criteria and document requirements will use junction tables instead of repeated comma-separated lists. No student-account or permanent student-profile table will be created.
+
+Integrity Rules
+The design will use primary keys, consistent foreign-key types and unique junction pairs. Scholarship updates and their relations will commit together. Unknown criteria and dates will remain nullable where appropriate; an unknown value will not be replaced with a fabricated zero. API secrets will remain outside the database and public files.
+1.8  Application Architecture
+1.8.2  Entity Relationships and Data Protection
+
+Figure 2  Core catalogue relations and administrator activity records
+Each scholarship belongs to a provider and funding type. Four junctions connect it to fields, domiciles, education levels and documents. Administrators can generate multiple activity records. Inquiries, settings, AI request logs and rate limits support operations without linking to a permanent student profile.
+Security and Data Flow
+Browser requests will pass through PHP validation and authorization before accessing MySQL through PDO. Prepared statements, output escaping, CSRF tokens and protected sessions will be applied at the appropriate boundaries. Public configuration files, credentials and storage directories will be protected from direct access.
+Only catalogue information, administration data, inquiries, settings and limited operational logs will persist on the server. Matcher profiles and chat will remain transient. The optional AI path will receive bounded public information, while browser storage will contain saved/comparison IDs only.
+1.9  Gantt Chart
+The proposed 12-week academic schedule covers refinement, integration, testing and final demonstration. It starts from the agreed project kickoff rather than a fixed calendar date. Responsibilities are proposed allocations for supervisor review. Each phase ends with a deliverable and acceptance check.
+
+Table 1  Proposed schedule by week; shaded cells indicate planned work
+
+Milestones and Review Gates
+Week 3 establishes scope and design. Week 7 checks the matching core. Week 9 integrates public and administrator journeys. Week 11 reviews regressions and unresolved issues. Week 12 completes the submission and demonstration. Source verification and defect triage continue throughout; external AI remains optional and cannot block core acceptance.
+1.10  Hardware and Software Specification
+
+Installation and Operational Deliverables
+The delivery set includes schema and seed scripts, an environment example, local launcher, CLI installer, administrator setup/recovery and maintenance script. README, SETUP, DATABASE, TESTING and AI_SETUP documents explain operation. Third-party notices, source-research notes, screenshots and a verification report support handover. The installer preserves an already populated database.
+Maintenance removes expired rate-limit entries and AI logs older than 30 days. Source packaging excludes live environment secrets, sessions, logs, test credentials and user uploads. The source ZIP is a code handover package, not a complete live-database backup. Backups, monitoring and public hosting need a separate operational plan.
+Portability and Constraints
+The application runs through PHP and a compatible relational database. Node is described only as a development syntax-check utility and is not a runtime dependency. WordPress, Laravel, React and Node/Python backend services are not part of this implementation. A hosting migration requires testing the selected PHP/database versions, filesystem protections and HTTPS settings.
+1.11  Tools and Technologies Used with Reasoning
+
+Technical and Operational Feasibility
+Technical feasibility rests on a modest catalogue, a familiar PHP/MySQL stack and a functioning local prototype described in the project record. Operational feasibility depends on regular human source review, clear administrator procedures and honest verification labels. Schedule feasibility is supported by incremental milestones and keeping optional AI outside the core acceptance dependency.
+Local use can reuse an available computer and the supplied software stack without a compulsory AI API purchase. Hardware, electricity and connectivity still have costs. Public hosting, a domain, backups, monitoring or API usage may introduce additional charges; no amount or free-service guarantee is assumed. A cost estimate should be obtained only after deployment and provider choices are confirmed. The project demonstrates feasibility, not measured financial savings.
+1.11  Tools and Technologies Used with Reasoning
+Validation and Delivery
+The team will validate catalogue navigation, matching rules, score totals, date boundaries, saved-list limits, comparison, advisor fallback and administrator actions. Tests will include missing inputs, incompatible CGPA scales, duplicate records, unauthorized requests and failed transactions. Mutation checks will use an isolated test database.
+The project verification record dated 25 October 2026 reports 241 passed assertions: 53 general unit, 40 advisor, 79 HTTP integration and 69 Apache/navigation/asset checks. It also records syntax checks for 49 PHP and two JavaScript files, with phone and tablet reviews. These reported results [2] provide a baseline; final submission should include reproducible test files and execution logs.
+The final handover will contain source code, schema and seed scripts, setup/recovery tools, a maintenance routine and operating documentation. The demonstration will show a successful match, a mandatory rejection, uncertain criteria, advisor fallback and an authorized catalogue update. Live external AI, public hosting and user-impact results require separate validation.
+References
+[1] University of Education. Final Project Proposal Guide. Supplied template, including the Project Overview Statement Template. Undated.
+[2] ScholarMatch Pakistan. Project specification and verification summary. Supplied project brief, 25 October 2026.
+[3] PHP Documentation. Prepared statements and stored procedures. https://www.php.net/manual/en/pdo.prepared-statements.php
+[4] PHP Documentation. password_hash. https://www.php.net/manual/en/function.password-hash.php
+[5] Oracle. MySQL 8.0 Reference Manual, FOREIGN KEY Constraints. https://dev.mysql.com/doc/refman/8.0/en/create-table-foreign-keys.html
+[6] Higher Education Commission, Pakistan. HEC Need Based Scholarships, Eligibility Criteria. https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/Eligibility-Criteria.
+Web references consulted on 25 October 2026. Provider pages support source review; they do not establish that every seed programme is currently open.
+
+Appendix A  Priority Scholarship Examples
+The seven examples below give the initial catalogue a practical focus while representing different regions and funding routes. Eligibility and funding details vary by intake; students must check the linked official source for the current call and complete conditions.
+The list identifies representative programmes for catalogue coverage. It does not confirm an open application window or guarantee eligibility or an award.
+[8] Government of Punjab. Chief Minister Honhaar Scholarship Programme. https://punjab.gov.pk/node/6433
+[9] Pakistan Bait-ul-Mal. Individual Financial Assistance (Education). https://pbm.gov.pk/Project-Scholarships.html
+[10] Higher Education Commission, Pakistan. Undergraduate Scholarship Programme for Students of Gilgit-Baltistan, Eligibility Criteria. https://www.hec.gov.pk/english/scholarshipsgrants/USP-GB/Pages/Eligibility-Criteria.aspx
+[11] Balochistan Education Endowment Fund. Partially Funded Annual Scholarship Schemes within Balochistan. https://beef.org.pk/partially-funded-annual-scholarship-schemes-within-balochistan/
+[12] National University of Sciences and Technology. Need Based Financial Aid. https://nust.edu.pk/admissions/scholarships/need-based-financial-aid/
+[13] Lahore University of Management Sciences. National Outreach Programme FAQs. https://nop.lums.edu.pk/faqs-nop
+TABLE 0 rows=26 cols=5 widths=[0.35, 1.1, 1.25, 2.25, 1.3555555555555556]
+Project Title: ScholarMatch Pakistan — An AI-Assisted Scholarship Finder and Eligibility Matching System | Project Title: ScholarMatch Pakistan — An AI-Assisted Scholarship Finder and Eligibility Matching System | Project Title: ScholarMatch Pakistan — An AI-Assisted Scholarship Finder and Eligibility Matching System | Project Title: ScholarMatch Pakistan — An AI-Assisted Scholarship Finder and Eligibility Matching System | Project Title: ScholarMatch Pakistan — An AI-Assisted Scholarship Finder and Eligibility Matching System
+Group Leader: Ujala Waseem | Group Leader: Ujala Waseem | Group Leader: Ujala Waseem | Group Leader: Ujala Waseem | Group Leader: Ujala Waseem
+Project Members: Amna Nawaz, Bushra Meraj | Project Members: Amna Nawaz, Bushra Meraj | Project Members: Amna Nawaz, Bushra Meraj | Project Members: Amna Nawaz, Bushra Meraj | Project Members: Amna Nawaz, Bushra Meraj
+Name | Name | Registration # | Email Address | Signature
+Ujala Waseem | Ujala Waseem | 25-UE-11952 | mtff25001615@ue.edu.pk | 
+Amna Nawaz | Amna Nawaz | 25-UE-11947 | mtf25001610@ue.edu.pk | 
+Bushra Meraj | Bushra Meraj | ________________ | ________________________ | 
+Project Goal: Help students identify relevant financial-aid programmes through organized information and explainable eligibility checks. | Project Goal: Help students identify relevant financial-aid programmes through organized information and explainable eligibility checks. | Project Goal: Help students identify relevant financial-aid programmes through organized information and explainable eligibility checks. | Project Goal: Help students identify relevant financial-aid programmes through organized information and explainable eligibility checks. | Project Goal: Help students identify relevant financial-aid programmes through organized information and explainable eligibility checks.
+Objectives: | Objectives: | Objectives: | Objectives: | Objectives:
+Sr. # | Objective | Objective | Objective | Objective
+1 | Provide searchable programme records and official links. | Provide searchable programme records and official links. | Provide searchable programme records and official links. | Provide searchable programme records and official links.
+2 | Evaluate mandatory criteria and show missing information. | Evaluate mandatory criteria and show missing information. | Evaluate mandatory criteria and show missing information. | Evaluate mandatory criteria and show missing information.
+3 | Explain eligibility labels and six-category alignment scores. | Explain eligibility labels and six-category alignment scores. | Explain eligibility labels and six-category alignment scores. | Explain eligibility labels and six-category alignment scores.
+4 | Support saved lists, comparison and deadline viewing. | Support saved lists, comparison and deadline viewing. | Support saved lists, comparison and deadline viewing. | Support saved lists, comparison and deadline viewing.
+5 | Provide English and Roman Urdu advisor guidance. | Provide English and Roman Urdu advisor guidance. | Provide English and Roman Urdu advisor guidance. | Provide English and Roman Urdu advisor guidance.
+6 | Enable controlled administration and traceable testing. | Enable controlled administration and traceable testing. | Enable controlled administration and traceable testing. | Enable controlled administration and traceable testing.
+Project Success Criteria: Correct eligibility labels and score totals; working public and admin flows; transient profiles; usable layouts; acceptance tests completed. | Project Success Criteria: Correct eligibility labels and score totals; working public and admin flows; transient profiles; usable layouts; acceptance tests completed. | Project Success Criteria: Correct eligibility labels and score totals; working public and admin flows; transient profiles; usable layouts; acceptance tests completed. | Project Success Criteria: Correct eligibility labels and score totals; working public and admin flows; transient profiles; usable layouts; acceptance tests completed. | Project Success Criteria: Correct eligibility labels and score totals; working public and admin flows; transient profiles; usable layouts; acceptance tests completed.
+Assumptions, Risks and Obstacles: Official information needs manual review. Missing criteria and unverified dates remain uncertain. Optional AI depends on service availability. | Assumptions, Risks and Obstacles: Official information needs manual review. Missing criteria and unverified dates remain uncertain. Optional AI depends on service availability. | Assumptions, Risks and Obstacles: Official information needs manual review. Missing criteria and unverified dates remain uncertain. Optional AI depends on service availability. | Assumptions, Risks and Obstacles: Official information needs manual review. Missing criteria and unverified dates remain uncertain. Optional AI depends on service availability. | Assumptions, Risks and Obstacles: Official information needs manual review. Missing criteria and unverified dates remain uncertain. Optional AI depends on service availability.
+Organization Address (if any): Department of Information Sciences, University of Education, Lahore, Multan Campus. | Organization Address (if any): Department of Information Sciences, University of Education, Lahore, Multan Campus. | Organization Address (if any): Department of Information Sciences, University of Education, Lahore, Multan Campus. | Organization Address (if any): Department of Information Sciences, University of Education, Lahore, Multan Campus. | Organization Address (if any): Department of Information Sciences, University of Education, Lahore, Multan Campus.
+Type of Project: Development | Type of Project: Development | Type of Project: Development | Type of Project: Development | Type of Project: Development
+Target End Users: Students/public visitors and authenticated administrators. | Target End Users: Students/public visitors and authenticated administrators. | Target End Users: Students/public visitors and authenticated administrators. | Target End Users: Students/public visitors and authenticated administrators. | Target End Users: Students/public visitors and authenticated administrators.
+Development Technology: Structured PHP with reusable components; HTML, CSS, JavaScript and MySQL. | Development Technology: Structured PHP with reusable components; HTML, CSS, JavaScript and MySQL. | Development Technology: Structured PHP with reusable components; HTML, CSS, JavaScript and MySQL. | Development Technology: Structured PHP with reusable components; HTML, CSS, JavaScript and MySQL. | Development Technology: Structured PHP with reusable components; HTML, CSS, JavaScript and MySQL.
+Platform: Web based; Apache/PHP server and browser client. | Platform: Web based; Apache/PHP server and browser client. | Platform: Web based; Apache/PHP server and browser client. | Platform: Web based; Apache/PHP server and browser client. | Platform: Web based; Apache/PHP server and browser client.
+Suggested Project Supervisor: Dr. Shahbaz Hassan Wasti | Suggested Project Supervisor: Dr. Shahbaz Hassan Wasti | Suggested Project Supervisor: Dr. Shahbaz Hassan Wasti | Suggested Project Supervisor: Dr. Shahbaz Hassan Wasti | Suggested Project Supervisor: Dr. Shahbaz Hassan Wasti
+Approved By: ________________________________________ | Approved By: ________________________________________ | Approved By: ________________________________________ | Approved By: ________________________________________ | Approved By: ________________________________________
+Date: ________________________________________ | Date: ________________________________________ | Date: ________________________________________ | Date: ________________________________________ | Date: ________________________________________
+TABLE 1 rows=7 cols=3 widths=[0.45, 2.35, 3.5055555555555555]
+No. | Measurable objective | Success criterion
+1 | Centralize programme discovery. | Search, filters, sorting, pagination and official links return the expected records.
+2 | Apply mandatory eligibility conditions. | A failed required rule excludes the programme; missing required data is identified.
+3 | Explain scores and recommendations. | Six weights total 100; each result shows its category points and reasons.
+4 | Support research and shortlisting. | Save up to 100 IDs, compare up to three programmes and view recorded deadlines.
+5 | Provide contextual bilingual guidance. | English/Roman Urdu replies retain programme context and recover from remote failure.
+6 | Deliver controlled administration. | Authorized updates, inquiry review, validation, logs and acceptance tests work together.
+TABLE 2 rows=5 cols=3 widths=[1.1, 2.7, 2.5055555555555555]
+Element | Input or process | Output
+Search | Keywords in programme names, provider names or descriptions. | Matching programme cards and result count.
+Filters | Provider, domicile, field, funding type, education, gender, institution type and application status. | A narrowed list with active filters visible.
+Sorting | Deadline, name, verification or newest record. | Predictable ordering with pagination.
+Programme details | Read the selected record and its related criteria and documents. | Requirements, benefits, dates, source and application links.
+TABLE 3 rows=5 cols=2 widths=[1.25, 5.055555555555555]
+Step | Information collected
+1  Academics | Education level, degree, field, study year, marks or CGPA and scale, institution type and confirmed institution.
+2  Eligibility | Residence, official domicile, gender, monthly family income in PKR and relevant disability, orphan or minority information.
+3  Preferences | Funding preference, location/benefit notes and an option to show verified open programmes only.
+4  Review | Review entered values, return to earlier steps, correct errors and request results.
+TABLE 4 rows=8 cols=2 widths=[4.705555555555556, 1.6]
+Scored category | Default weight
+Academic threshold | 25
+Field of study | 20
+Household income | 20
+Official domicile | 15
+Education level | 10
+Funding-type preference | 10
+Total | 100
+TABLE 5 rows=5 cols=2 widths=[2.1, 4.205555555555556]
+Condition | Expected behaviour
+Browser storage unavailable | Keep the current interaction usable through an in-page fallback and explain that changes will not persist.
+Saved programme removed | Show an unavailable state and allow the stale ID to be removed.
+Invalid contact submission | Show field-level feedback and preserve suitable non-sensitive input for correction.
+No matching records | Explain the empty result and let the student revise filters or profile values.
+TABLE 6 rows=7 cols=2 widths=[1.65, 4.655555555555556]
+Control | Proposed limit or behaviour
+Question length | 2 to 1,000 characters.
+Request rate | 10 requests per IP within 10 minutes.
+Sent history | At most three question/reply pairs; reject client-supplied system roles.
+Programme context | At most 40 relevant public records.
+Visible conversation | Up to 20 turns, held in page memory only.
+Request log | Provider, outcome and time; no stored question/reply content.
+TABLE 7 rows=6 cols=2 widths=[1.65, 4.655555555555556]
+Function | Administrator capability
+Scholarship management | Create and edit records, maintain criteria and documents, archive, restore and confirm permanent deletion after archiving.
+Provider and document entries | Add provider and required-document lookup entries with duplicate validation.
+Matching settings | Change the six weights while preserving a total of 100.
+Advisor settings | Enable or disable the optional online guidance path.
+Inquiries and logs | Review contact messages, update read status and inspect authorized operational activity.
+TABLE 8 rows=5 cols=3 widths=[1.4, 2.55, 2.3555555555555556]
+Function | Condition for inclusion | Core behaviour without it
+External AI guidance | Valid Groq/Gemini credentials, compatible model, connectivity and administrator approval. | Built-in English/Roman Urdu guidance remains available.
+Public deployment | Approved hosting, domain, HTTPS configuration and deployment testing. | Local Apache/PHP demonstration remains the baseline.
+Additional provider coverage | Time for manual research and verification. | The initial catalogue supports the defined workflows.
+User evaluation study | Access to participants, consent and time for evaluation. | Functional tests demonstrate behaviour; user-impact claims remain unmeasured.
+TABLE 9 rows=7 cols=2 widths=[2.1, 4.205555555555556]
+Excluded function | Scope boundary
+Student accounts and synchronization | No public registration, stored student profiles or cross-device saved lists.
+Application and payment processing | No application submission, document transfer, fee collection, award allocation or fund disbursement.
+Automatic source collection | No web scraping, unrestricted crawling or automatic claims of verified information.
+Trained machine learning model | No predictive scholarship model or award probability; matching uses explicit rules.
+Document and identity verification | No OCR, credential authentication, CNIC verification or income investigation.
+Notifications and complete Urdu interface | No email/SMS reminders; Roman Urdu advisor support does not imply a fully translated interface.
+TABLE 10 rows=6 cols=2 widths=[1.65, 4.655555555555556]
+Component | Responsibility
+Public and admin UI | Render pages, collect inputs, manage transient interaction and keep numeric shortlist IDs locally.
+Entry points and controllers | Route page/API requests, check authorization, validate inputs and return structured responses.
+Services and models | Apply matching rules, compose guidance, manage catalogue/inquiry operations and use PDO for database access.
+MySQL | Persist catalogue and relations, administrator accounts, inquiries, settings and operational logs.
+Optional AIService path | Call a configured provider with bounded public context; return built-in guidance on failure.
+TABLE 11 rows=18 cols=2 widths=[2.5, 3.8055555555555554]
+Table | Purpose
+admin_users | Administrator identities, roles, active state and password hashes.
+providers | Official provider details and optional logo.
+scholarship_types | Funding categories, including distinct grants and loans.
+education_levels | Education categories used by programme criteria.
+fields_of_study | Subject and discipline categories.
+domiciles | Province or territory lookup values.
+required_documents | Reusable document requirement labels.
+scholarships | Programme content, criteria, source links, dates and verification.
+scholarship_fields | Links programmes with eligible fields.
+scholarship_domiciles | Links programmes with domicile restrictions.
+scholarship_education_levels | Links programmes with education levels.
+scholarship_documents | Links programmes with required documents.
+contact_inquiries | Contact details, message, timestamps and read state.
+system_settings | Matching weights and online-advisor enable state.
+ai_request_logs | Provider, outcome and request time only.
+admin_activity_logs | Administrator actions and related record references.
+rate_limits | Request counters, hashed buckets and expiry.
+TABLE 12 rows=9 cols=13 widths=[2.220138888888889, 0.3402777777777778, 0.3402777777777778, 0.3402777777777778, 0.3402777777777778, 0.3402777777777778, 0.3402777777777778, 0.3402777777777778, 0.3402777777777778, 0.3402777777777778, 0.3402777777777778, 0.3402777777777778, 0.3402777777777778]
+Activity | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+1 Scope and sources |  |  |  |  |  |  |  |  |  |  |  | 
+2 Requirements and design |  |  |  |  |  |  |  |  |  |  |  | 
+3 Database and catalogue |  |  |  |  |  |  |  |  |  |  |  | 
+4 Matcher and explanations |  |  |  |  |  |  |  |  |  |  |  | 
+5 Research tools and UI |  |  |  |  |  |  |  |  |  |  |  | 
+6 Advisor and admin |  |  |  |  |  |  |  |  |  |  |  | 
+7 Integration and regression |  |  |  |  |  |  |  |  |  |  |  | 
+8 Documentation and viva |  |  |  |  |  |  |  |  |  |  |  | 
+TABLE 13 rows=9 cols=4 widths=[0.45, 1.05, 0.8, 4.0055555555555555]
+ID | Lead or support | Depends on | Deliverable and completion check
+1 | Ujala | None | Agreed scope and official-source review checklist.
+2 | All members | 1 | Requirements, architecture and schema mapped to acceptance criteria.
+3 | Amna | 2 | Catalogue, relations and safe administration demonstrated.
+4 | Ujala | 2, 3 | Mandatory checks, scoring and missing-data tests pass.
+5 | Bushra | 3 | Save, compare, calendar and responsive journeys demonstrated.
+6 | Amna / Bushra | 3 | Built-in advisor, controlled remote path and admin controls checked.
+7 | All members | 4–6 | Isolated integration tests and browser review completed.
+8 | Ujala / all | 7 | Documentation, source package and viva demonstration reviewed.
+TABLE 14 rows=8 cols=3 widths=[1.15, 2.55, 2.6055555555555556]
+Area | Specification | Status or reason
+Development machine | Proposed baseline: dual-core computer, 8 GB RAM and 5 GB free workspace. | Planning estimate for editor, browser, database and local server; not a measured minimum.
+User device | Desktop, tablet or phone with a JavaScript-capable modern browser. | Responsive interfaces; recorded checks include 390 px phone and 768 px tablet.
+Local server | Apache 2.4 with XAMPP; documented local address localhost:8088. | Local demonstration environment; public HTTPS hosting requires separate setup.
+PHP | Core PHP 8.1+; project record identifies XAMPP PHP 8.2.12 for tests. | PDO MySQL, sessions, validation and cURL for optional remote calls and HTTP tests.
+Database | MySQL 8, InnoDB, utf8mb4; database scholarmatch_pakistan. | Primary database: MySQL. The project brief also identifies MariaDB 10.4+ compatibility.
+Frontend | HTML5, CSS3, Bootstrap 5, Bootstrap Icons, vanilla JavaScript, Fetch API and Chart.js. | Vendor assets are local; normal local use has no mandatory CDN.
+Connectivity | Internet for official links and optional external AI; local server for core flows. | Built-in guidance and seeded catalogue do not require an AI API key.
+TABLE 15 rows=11 cols=2 widths=[1.65, 4.655555555555556]
+Technology or tool | Reason for use
+HTML5 and CSS3 | Semantic content and responsive styling keep public forms and information pages understandable.
+Bootstrap 5 and Icons | Reusable layout and navigation patterns provide consistency without a separate frontend framework.
+JavaScript and Fetch API | Support interactive filters, the four-step form, comparison, saved IDs and advisor feedback.
+Chart.js | Displays four administrator summaries with text/table alternatives for access to the same data.
+Core PHP and PDO | Keep page/API handling, validation and deterministic matching in one maintainable server language. Prepared statements separate data from query structure [3].
+MySQL with InnoDB | Relational records, junction tables, constraints and transactions support catalogue consistency [5].
+PHP password functions | password_hash and password_verify support administrator password handling without storing plaintext passwords [4].
+Apache and XAMPP | Provide a reproducible local demonstration environment for the academic project.
+PHP cURL and optional APIs | Enable server-to-server guidance while keeping provider credentials outside the browser.
+Design and review tools | An editor and version control support implementation. Architecture diagrams and documented acceptance checks support review. These are project tools rather than runtime services.
+TABLE 16 rows=8 cols=2 widths=[3.1527777777777777, 4.85]
+Programme | Eligibility focus and source
+HEC Need Based Scholarships | Undergraduate financial assistance at HEC-selected public universities; financial need is assessed by the institution and self-finance admission is excluded. Official source [6].
+Chief Minister Honhaar Scholarship Programme | Punjab-focused undergraduate tuition support for selected institutions and disciplines. Domicile, cohort, merit and intake rules must be checked for each phase. Official source [8].
+Pakistan Bait-ul-Mal Education Assistance | Education assistance for deserving students in government institutions. The official policy sets eligibility and exclusions. Official source [9].
+HEC Undergraduate Scholarships for Gilgit-Baltistan | For eligible GB-domiciled students pursuing undergraduate study at public-sector institutions, subject to an advertised phase and its conditions. Official source [10].
+BEEF Annual Scholarship Schemes | Provincial support for Balochistan students under annual policy; level, institution, merit and quota rules differ across schemes. Official source [11].
+NUST Need Based Financial Aid | Need-based support for students admitted to NUST on merit. The university assesses financial circumstances and applicable support options. Official source [12].
+LUMS National Outreach Programme | Need-based undergraduate pathway for eligible applicants who also meet LUMS admission criteria; the support package depends on assessment. Official source [13].
+SECTION [8.5, 11.0, 1.0, 1.0, 1.0972222222222223, 1.0972222222222223, 0.35, 0.45]

@@ -21,7 +21,7 @@ try {
         $pdo->exec($schema);
         $seed = preg_replace('/^USE scholarmatch_pakistan;\s*$/m', '', file_get_contents(ROOT . '/database/seed.sql'));
         $pdo->exec($seed);
-        echo "Installed 17 tables and 20 source-backed programme records. No current application windows are asserted.\n";
+        echo "Installed 17 tables and 6 source-backed programme records. No current application windows are asserted.\n";
     }
     echo "Database: {$c['name']}\nNext: php bin/admin.php create your-email@example.com\n";
 } catch (Throwable $exception) {

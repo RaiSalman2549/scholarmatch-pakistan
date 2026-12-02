@@ -38,7 +38,7 @@ cd scholarmatch-pakistan
 powershell -NoProfile -ExecutionPolicy Bypass -File .\start-local.ps1
 ```
 
-4. Open **http://localhost:8088**. The launcher creates `.env` if absent and installs the schema and seed into an empty database: **17 tables, 13 providers and 20 programme references**. Existing records are preserved. Do not separately re-import the seed after using the launcher.
+4. Open **http://localhost:8088**. The launcher creates `.env` if absent and installs the schema and seed into an empty database: **17 tables, 6 providers and 6 programme references**. Existing records are preserved. Do not separately re-import the seed after using the launcher.
 
 The launcher starts a separate, loopback-only XAMPP Apache instance and does not modify other XAMPP websites. If your database uses a password or different port, copy `.env.example` to `.env`, update `DB_*` and set `APP_URL=http://localhost:8088` before starting. See [SETUP.md](SETUP.md) for a custom XAMPP location, alternate port, standard `htdocs` installation and troubleshooting.
 
@@ -134,7 +134,7 @@ Satisfied categories receive their points. An unrestricted recorded category ear
 
 ## Catalogue integrity
 
-The seed contains **20 real programme references from 13 providers**, with official URLs and source-review notes in [source-research.md](database/source-research.md). Every initial application cycle is **Verification Required**, with `NULL` opening/closing dates and no invented numerical thresholds. No initial programme is advertised as currently open. The source-review date is separate from a verified application-cycle date.
+The seed contains **6 real programme references from 6 providers**, with official URLs and source-review notes in [source-research.md](database/source-research.md). Every initial application cycle is **Verification Required**, with `NULL` opening/closing dates and no invented numerical thresholds. No initial programme is advertised as currently open. The source-review date is separate from a verified application-cycle date.
 
 The calendar and open-only matcher may therefore be empty until an administrator verifies a current call. Fictional test windows and student profiles belong only in `tests/` and the separate test database. Provider initials are used when a licensed official logo has not been uploaded.
 

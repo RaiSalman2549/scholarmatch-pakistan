@@ -1,0 +1,58 @@
+{
+  "[Content_Types].xml": {
+    "size": 1625,
+    "sha256": "70fb8f9a62cf03721c39f06762999b11310fe4a98c9eb6ce5ada6771a80d8b0e"
+  },
+  "_rels/.rels": {
+    "size": 590,
+    "sha256": "e19238d7a71fa7a2490776252686f70e2de6238c87cd509b5e3a3cc07c2ea4df"
+  },
+  "word/_rels/document.xml.rels": {
+    "size": 1211,
+    "sha256": "ce596d0620388c7767668febbbf0804c479b8029218253a284799a2e2248f5be"
+  },
+  "word/document.xml": {
+    "size": 91455,
+    "sha256": "f9cae9090810df7d19c86d75d351447627aa5e78254a49f8631d8c6ff0fc3c22"
+  },
+  "word/footer1.xml": {
+    "size": 3830,
+    "sha256": "76a8fd2905c85905e8e039f3693867522dde38e02c9d0a52b7ab8378932c7999"
+  },
+  "word/theme/theme1.xml": {
+    "size": 6992,
+    "sha256": "bf4992e3fa7832e5c68fdbc4ec5189c8e5d347fef03c5ba2522ad704bde5078f"
+  },
+  "word/media/image1.jpeg": {
+    "size": 17349,
+    "sha256": "b04ce09f8ca25889445027ee65d9d850dcfd6253f643cd5af799f01cdd93b98f"
+  },
+  "word/settings.xml": {
+    "size": 2249,
+    "sha256": "a35918fcefe0013651f82c797fe22fb1c4548afe8c1b7fe49412b0a9aaab8d78"
+  },
+  "word/webSettings.xml": {
+    "size": 484,
+    "sha256": "768ca3c6dbd7df751abe954a56efd44c81bac070dcaf10b6fb0c078fcf3c5dd6"
+  },
+  "word/styles.xml": {
+    "size": 32632,
+    "sha256": "8c1f9f25c943c78017d759729f33ca38230513043c164f4c0645a05686b81ffc"
+  },
+  "word/numbering.xml": {
+    "size": 23435,
+    "sha256": "75d42dd8d6f3b3abd43129fa2f20f5a75d3971bf6373b59751abe61ccd483b9a"
+  },
+  "docProps/core.xml": {
+    "size": 642,
+    "sha256": "d90499245be937be5925089743adc00c7a931df64cb147dfb67e0bf468532697"
+  },
+  "word/fontTable.xml": {
+    "size": 1784,
+    "sha256": "fee51f894e201fb4721dc07259b3c73e1bcf35797bc5ffcc4099d87077e2bea0"
+  },
+  "docProps/app.xml": {
+    "size": 715,
+    "sha256": "8071ca15d5c487eda3016b704897f61dfd87523f62b7df0c04c85b887d4f166e"
+  }
+}
